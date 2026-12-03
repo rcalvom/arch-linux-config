@@ -233,3 +233,18 @@ TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh >"$TEST_ROOT/recovered.out"
 for note_hash in 1111111111111111111111111111111111111111 2222222222222222222222222222222222222222; do
   grep -Fxq "Recovery note $note_hash" "$XDG_DATA_HOME/calcurse/notes/$note_hash"
 done
+
+# A trip must invalidate unchanged calendar data; staying in one zone must not.
+imports_before=$(wc -l <"$TEST_ROOT/import.log")
+TZ=America/Chicago TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh
+TZ=America/Indiana/Indianapolis TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh
+[[ $(wc -l <"$TEST_ROOT/import.log") -eq $((imports_before + 4)) ]]
+TZ=America/Indiana/Indianapolis TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh
+[[ $(wc -l <"$TEST_ROOT/import.log") -eq $((imports_before + 4)) ]]
+
+# Changed rules at the same timezone path must invalidate the cache too.
+cp /usr/share/zoneinfo/America/Chicago "$TEST_ROOT/localtime"
+TZ=:"$TEST_ROOT/localtime" TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh
+cp /usr/share/zoneinfo/America/Indiana/Indianapolis "$TEST_ROOT/localtime"
+TZ=:"$TEST_ROOT/localtime" TEST_ROOT=$TEST_ROOT "$LAUNCHER" --refresh
+[[ $(wc -l <"$TEST_ROOT/import.log") -eq $((imports_before + 8)) ]]

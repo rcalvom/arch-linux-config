@@ -196,7 +196,20 @@ build_profile() {
         return 1
     fi
 
-    if ! mirror_fingerprint=$(xargs -0 sha256sum <"$file_list" | sha256sum); then
+    # Imports store local wall times, so the cache also depends on timezone rules.
+    local timezone_file=/etc/localtime
+    if [[ ${TZ+x} ]]; then
+        timezone_file=${TZ#:}
+        [[ "$timezone_file" == /* ]] ||
+            timezone_file="${TZDIR:-/usr/share/zoneinfo}/$timezone_file"
+    fi
+    if ! mirror_fingerprint=$(
+        {
+            xargs -0 sha256sum <"$file_list" &&
+                printf 'TZ=%s\nTZDIR=%s\n' "${TZ-<system>}" "${TZDIR-<default>}" &&
+                { [[ ! -f "$timezone_file" ]] || sha256sum -- "$timezone_file"; }
+        } | sha256sum
+    ); then
         printf 'Could not fingerprint the Google Calendar mirror; keeping the last verified Calcurse view.\n' >&2
         return 1
     fi
