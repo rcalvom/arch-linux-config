@@ -58,6 +58,7 @@ hl.config({
     },
     cursor = { no_warps = true },
     misc = {
+        initial_workspace_tracking = 2,
         force_default_wallpaper = -1,
         disable_hyprland_logo = true,
     },
