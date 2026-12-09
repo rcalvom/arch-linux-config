@@ -37,14 +37,12 @@ and description selections remain readable. Saved profile IDs survive missing
 configuration or hardware; reconciliation temporarily extends without overwriting
 the saved selection. Restoring the optional file restores those profile choices.
 
-## Window Logging
+## Workspace indicators and window logging
 
-Window event logging is disabled by default. For temporary diagnosis, launch the
-watcher with `HYPR_WINDOW_EVENT_LOG=1`. This explicitly permits titles in
-`~/.local/state/archcfg/hypr-window-events.log`. Payloads are truncated to 1024
-characters; the current log and one rotated `.log.1` file each hold at most 1 MiB
-under the normal single-watcher session model. Files use mode `0600`. Existing
-logs are not deleted automatically; disabling logging does not erase old titles.
+Waybar subscribes directly to Hyprland workspace events. No workspace watcher
+starts at login, and opening or closing windows no longer appends titles to the
+old watcher log. Existing `~/.local/state/archcfg/hypr-window-events.log` files
+are left untouched.
 
 ## Hyprsunset
 

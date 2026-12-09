@@ -8,7 +8,6 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import tempfile
 import unittest
 from unittest.mock import patch
 
@@ -25,20 +24,16 @@ def load(name):
 
 
 class DesktopTests(unittest.TestCase):
-    def test_window_log(self):
-        watcher = load("hypr-workspace-watch")
-        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {}, clear=True):
-            watcher.WINDOW_LOG = Path(directory) / "events.log"
-            watcher.log_window_event("openwindow", "private title")
-            self.assertFalse(watcher.WINDOW_LOG.exists())
-            os.environ["HYPR_WINDOW_EVENT_LOG"] = "1"
-            watcher.WINDOW_LOG_LIMIT = 5000
-            for _ in range(20):
-                watcher.log_window_event("openwindow", "x" * 10000 + "\nsecret")
-            self.assertEqual(len(list(Path(directory).iterdir())), 2)
-            for path in Path(directory).iterdir():
-                self.assertLessEqual(path.stat().st_size, 5000)
-                self.assertEqual(path.stat().st_mode & 0o777, 0o600)
+    def test_native_workspace_buttons(self):
+        config = json.loads((ROOT / "wayland/waybar/config.jsonc").read_text())
+        self.assertEqual(config["modules-left"], ["hyprland/workspaces"])
+        module = config["hyprland/workspaces"]
+        ids = list(range(1, 10))
+        self.assertEqual(module["persistent-workspaces"]["*"], ids)
+        self.assertEqual(set(module["format-icons"]), set(map(str, ids)))
+        self.assertEqual(set(module["tooltips"]), set(map(str, ids)))
+        self.assertTrue(module["all-outputs"])
+        self.assertTrue(module["move-to-monitor"])
 
     def test_sunset_sessions(self):
         sunset = load("hyprsunset-set")

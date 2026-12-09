@@ -95,7 +95,6 @@ end
 hl.on("hyprland.start", function()
     applyDisplayLayout()
     restartWaybar()
-    hl.exec_cmd(userBin .. "/hypr-workspace-watch")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("mako")
     hl.exec_cmd("hyprpaper")

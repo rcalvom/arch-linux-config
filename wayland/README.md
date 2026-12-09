@@ -381,7 +381,22 @@ Current modules:
 
 `hypr-waybar-start` waits for the Wayland socket and a non-empty Hyprland monitor list before it starts Waybar. `waybar.service` supervises that launcher with `Restart=always`, so a bar that exits during an output reconfiguration is recreated without a new login.
 
-The nine workspaces are visible on every output. Their custom Waybar buttons use Hyprland's Lua dispatcher, because the native Waybar module emits incompatible legacy dispatcher syntax for this session. A single event watcher updates cached workspace state before signaling the buttons, so a refresh needs two Hyprland queries rather than eighteen. Clicking one or pressing Alt/Super+1..9 brings it to the focused monitor and swaps visible workspaces when needed. Their order is Console, Agents, Firefox, Development, File Explorer, Mail, Messages, Entertainment, and Others. The focused workspace is blue, visible workspaces use the secondary background, and occupied workspaces use the active text color.
+Waybar's native `hyprland/workspaces` module shows buttons 1–9 on every output,
+including empty workspaces. In order: Console, Agents, Firefox, Development,
+File Explorer, Mail, Messages, Entertainment, and Others. The active button is
+blue; other visible, occupied and empty workspaces retain distinct styles.
+`move-to-monitor` brings the selected workspace to the current monitor, like
+Alt/Super+1..9. This requires a Waybar build supporting Hyprland's Lua
+dispatcher. Verified with Arch `waybar 0.16.0-3` and Hyprland 0.57.2: all three
+outputs showed nine buttons, and clicking a workspace visible on another output
+swapped the two displayed workspaces.
+
+The module consumes compositor events directly. There is no per-workspace
+shell command, Python watcher, cache initialization or signal-based refresh.
+When migrating a running session, apply the Waybar config/CSS and the updated
+Hyprland config and Waybar launcher, then restart the user Waybar service.
+An old watcher already running must exit (or log out once); reloading Hyprland
+alone does not stop it.
 
 The clock shows the localized textual date (`%A, %d %B %Y`) and refreshes every second so its seconds stay current.
 
