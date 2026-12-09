@@ -26,12 +26,15 @@ tooltip {
 #workspaces button {
   background: transparent;
   color: #f1ffff;
-  font-family: "UbuntuMono Nerd Font", "Symbols Nerd Font", monospace;
-  font-size: 19px;
-  font-weight: 400;
   margin: 0;
   min-width: 40px;
   padding: 0;
+}
+
+#workspaces button label {
+  font-family: "UbuntuMono Nerd Font", "Symbols Nerd Font", monospace;
+  font-size: 19px;
+  font-weight: 400;
 }
 
 #workspaces button.empty {
