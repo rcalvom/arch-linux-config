@@ -39,6 +39,22 @@ tooltip {
   font-weight: 400;
 }
 
+/* Center the visible glyph, whose ink width varies within the font cell. */
+#workspaces button:nth-child(1) label {
+  margin-right: 4px;
+}
+
+#workspaces button:nth-child(2) label,
+#workspaces button:nth-child(5) label {
+  margin-right: 8px;
+}
+
+#workspaces button:nth-child(4) label,
+#workspaces button:nth-child(8) label,
+#workspaces button:nth-child(9) label {
+  margin-right: 9px;
+}
+
 #workspaces button.empty {
   color: #4c566a;
 }
