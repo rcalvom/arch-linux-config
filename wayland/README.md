@@ -376,8 +376,12 @@ font-size: 14px;
 
 Current modules:
 
-- left: nine Qtile-style workspaces and the active window for that output
+- left: nine Qtile-style workspaces
+- center: empty; to restore the window title, set `modules-center` to `["hyprland/window"]`
 - right: volume, backlight, network SSID, battery, clock, tray
+
+Click the network indicator to open Impala or the clock to open the same
+Calcurse calendar as Super+C. Both use the default arrow cursor.
 
 `hypr-waybar-start` waits for the Wayland socket and a non-empty Hyprland monitor list before it starts Waybar. `waybar.service` supervises that launcher with `Restart=always`, so a bar that exits during an output reconfiguration is recreated without a new login.
 

@@ -6,7 +6,7 @@
   "fixed-center": true,
 
   "modules-left": ["hyprland/workspaces"],
-  "modules-center": ["hyprland/window"],
+  "modules-center": [],
   "modules-right": ["pulseaudio#icon", "pulseaudio#volume", "backlight", "network", "battery", "clock", "tray"],
 
   "hyprland/workspaces": {
@@ -54,6 +54,7 @@
     "format-icons": ["󰃞", "󰃟", "󰃠"]
   },
   "network": {
+    "cursor": "default",
     "interval": 1,
     "format-wifi": "{icon}  {essid}",
     "format-ethernet": "  Wired",
@@ -81,6 +82,8 @@
   },
 
   "clock": {
+    "cursor": "default",
+    "on-click": "alacritty -e \"$HOME/.local/bin/archcfg-calcurse-google\"",
     "interval": 1,
     "format": "  {:%A, %d %B %Y - %I:%M:%S %p}",
     "tooltip-format": "{:%A, %d %B %Y}"
