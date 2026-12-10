@@ -33,6 +33,7 @@ tooltip {
 }
 
 #workspaces button label {
+  margin-right: 6px;
   font-family: "UbuntuMono Nerd Font", "Symbols Nerd Font", monospace;
   font-size: 19px;
   font-weight: 400;
