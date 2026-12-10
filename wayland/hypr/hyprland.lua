@@ -64,6 +64,8 @@ hl.config({
     },
 })
 
+hl.animation({ leaf = "workspaces", enabled = false })
+
 -- Zoom creates several XWayland top-level windows for meeting controls and dialogs.
 hl.window_rule({
     name = "float-zoom-xwayland",

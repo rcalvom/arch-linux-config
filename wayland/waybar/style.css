@@ -24,6 +24,7 @@ tooltip {
 }
 
 #workspaces button {
+  transition: none;
   background: transparent;
   color: #f1ffff;
   margin: 0;
